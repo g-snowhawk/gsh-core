@@ -55,7 +55,7 @@ function validatePasswordInit(event) {
                     if (validate === undefined) {
                         validate = validatePasswordStrength(element.form, element.value);
                     }
-                    elm.textContent = validate.message;
+                    elm.innerHTML = validate.message.replace(/\\n/g, "<br>");
                 }
                 if (event.type === 'reinit' && event.detail.reinit) {
                     elm.classList.remove('ok');
@@ -110,7 +110,7 @@ function validatePasswordStrong(event) {
             element.classList.remove('ok');
             element.classList.add('ng');
             container.forEach((elm) => {
-                elm.textContent = validate.message;
+                elm.innerHTML = validate.message.replace(/\\n/g, "<br>");
                 elm.classList.remove('ok');
             });
         }

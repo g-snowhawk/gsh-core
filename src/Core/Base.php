@@ -17,6 +17,7 @@ use LogicException;
 use Gsnowhawk\Common\Config\Parser as ConfigParser;
 use Gsnowhawk\Common\Environment as Env;
 use Gsnowhawk\Common\Error as Err;
+use Gsnowhawk\Common\File;
 use Gsnowhawk\Common\Html\Form;
 use Gsnowhawk\Common\Http;
 use Gsnowhawk\Common\Lang;
@@ -132,6 +133,15 @@ abstract class Base
                 opcache_reset();
                 @unlink($clearfile);
             }
+        }
+
+        $clearcache = $this->cnf('global:data_dir').'/clear_cache';
+        if (file_exists($clearcache)) {
+            $cachedir = $this->cnf('global:cache_dir');
+            if (is_dir($cachedir)) {
+                File::rmdir($cachedir, true);
+            }
+            @unlink($clearcache);
         }
 
         $log_file = $this->cnf('global:log_file_name') ?? 'access.log';
