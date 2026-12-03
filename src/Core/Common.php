@@ -648,6 +648,10 @@ abstract class Common
                 $this->request->param('polling_id'),
                 $this->classNameToMode().':showPollingLog'
             ];
+
+            if (defined('URL_MAPPING')) {
+                $json['arguments'][] = $this->app->cnf('global:system_path');
+            }
         }
         if (!is_null($response)) {
             $json['response'] = $response;

@@ -404,14 +404,14 @@ Subform.prototype.ended = function(args) {
     console.log(args);
 };
 
-Subform.prototype.showLog = function(polling_id, mode) {
+Subform.prototype.showLog = function(polling_id, mode, system_path) {
     var template = document.getElementById('polling-parts');
     if (template.content) {
         var panel = template.content.getElementById('log-block');
         panel = document.body.appendChild(panel.cloneNode(true));
 
         var iframe = panel.querySelector('iframe');
-        iframe.src = '?mode=' + mode + '&polling_id=' + polling_id;
+        iframe.src = String(system_path) + '?mode=' + mode + '&polling_id=' + polling_id;
 
         var button = panel.querySelector('button');
         button.addEventListener('click', TM.subform.hideLog, false);
