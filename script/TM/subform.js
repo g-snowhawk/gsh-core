@@ -422,6 +422,9 @@ Subform.prototype.hideLog = function() {
     var instance = TM.subform;
     var panel = document.getElementById('log-block');
     if (panel) {
+        if (panel.dataset.onClose && typeof window[panel.dataset.onClose] === 'function') {
+            instance.addListener('closed', window[panel.dataset.onClose]);
+        }
         panel.parentNode.removeChild(panel);
         instance.close(document.getElementById(instance.containerID));
     }
