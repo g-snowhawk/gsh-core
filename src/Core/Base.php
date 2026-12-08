@@ -901,7 +901,11 @@ abstract class Base
         if (empty($cache_dir)) {
             $cache_dir = false;
         } elseif (php_sapi_name() === 'cli') {
-            $cache_dir .= '/'.posix_getpwuid(posix_geteuid())['name'];
+            if (function_exists('posix_getpwuid') && function_exists('posix_geteuid')) {
+                $cache_dir .= '/'.posix_getpwuid(posix_geteuid())['name'];
+            } else {
+                $cache_dir .= '/cli';
+            }
         }
 
         $paths = [dirname(__DIR__) . '/' . View::TEMPLATE_DIR_NAME];
